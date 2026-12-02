@@ -17,8 +17,11 @@
 ├── README.md            # 전체 색인 (이 문서)
 ├── glossary.md          # 관련 개념 용어집
 ├── TEMPLATE.md          # 새 노트 작성 템플릿
+├── .github/workflows/
+│   └── sync-tistory.yml # 매일 밤 티스토리 새 글 자동 반영
 ├── scripts/
 │   ├── build_index.py   # README 색인·용어집 자동 생성
+│   ├── sync_tistory.py  # 티스토리 RSS → 마크다운 노트 변환·커밋
 │   └── make_history.py  # 게시 시각 기준 커밋 기록 생성
 └── 2026/
     └── 11/
