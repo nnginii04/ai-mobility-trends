@@ -1,0 +1,27 @@
+name: Sync Tistory DAILY TECH LOG
+
+on:
+  schedule:
+    - cron: "37 14 * * *"   # 매일 23:37 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install beautifulsoup4
+      - name: Configure git author
+        run: |
+          git config user.name "nnginii04"
+          git config user.email "nnginii040416@gmail.com"
+      - name: Fetch new posts and commit
+        run: python scripts/sync_tistory.py
+      - name: Push
+        run: git push
